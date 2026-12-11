@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Точки роста прибыли | Интерактивный разбор клиентской базы</title>
+  <meta name="description" content="Интерактивный инструмент для собственников бизнеса в сфере услуг: расчёт упущенной прибыли в текущей базе, готовые сообщения клиентам и план внедрения на 14 дней.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a href="#workspace" class="skip-link visually-hidden">Перейти к расчёту</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand">Точки роста</a>
+      <div class="header-actions">
+        <span class="copy-wrap">
+          <button
+            type="button"
+            class="action-link"
+            id="share-url-btn"
+            command="--copy-url"
+            commandfor="share-url-buffer"
+          >Скопировать ссылку на расчёт</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </span>
+        <span id="share-url-buffer" class="visually-hidden"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace" tabindex="-1">
+    <div class="intro-row">
+      <h1>Сколько прибыли уже лежит в вашей клиентской базе</h1>
+      <p class="intro-copy">Выберите нишу, поправьте цифры под свой бизнес и получите главный рычаг роста, тексты для клиентов и план на 14 дней без доп. бюджета на рекламу.</p>
+    </div>
+
+    <div class="layout-grid">
+      <section class="panel input-panel" aria-labelledby="inputs-heading">
+        <h2 id="inputs-heading">Показатели бизнеса</h2>
+
+        <form id="calc-form" novalidate>
+          <fieldset class="niche-fieldset">
+            <legend>Сфера бизнеса</legend>
+            <div class="niche-group" id="niche-group"></div>
+          </fieldset>
+
+          <div class="identity-grid">
+            <div class="field">
+              <label for="business-name">Название бизнеса</label>
+              <input
+                type="text"
+                id="business-name"
+                name="businessName"
+                maxlength="48"
+                autocomplete="organization"
+                placeholder="Например, Студия Линия"
+              >
+            </div>
+            <div class="field">
+              <label for="sender-name">От чьего имени писать</label>
+              <input
+                type="text"
+                id="sender-name"
+                name="senderName"
+                maxlength="32"
+                autocomplete="given-name"
+                placeholder="Например, Анна"
+              >
+            </div>
+          </div>
+
+          <fieldset class="metrics-fieldset">
+            <legend>Текущие цифры в месяц</legend>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="clients">Клиентов в месяц</label>
+                <input type="number" id="clients-num" inputmode="numeric" min="20" max="5000" step="10" aria-label="Клиентов в месяц, число">
+              </div>
+              <input type="range" id="clients" name="clients" min="20" max="1500" step="10">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="avg-check">Средний чек, ₽</label>
+                <input type="number" id="avg-check-num" inputmode="numeric" min="500" max="150000" step="100" aria-label="Средний чек в рублях, число">
+              </div>
+              <input type="range" id="avg-check" name="avgCheck" min="500" max="30000" step="100">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="margin-pct">Чистая маржинальность, %</label>
+                <output for="margin-pct" id="margin-pct-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="margin-pct" name="marginPct" min="5" max="90" step="1">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="repeat-rate">Возвращаются повторно, %</label>
+                <output for="repeat-rate" id="repeat-rate-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="repeat-rate" name="repeatRatePct" min="5" max="90" step="1">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="visits-year">Визитов постоянного клиента в год</label>
+                <output for="visits-year" id="visits-year-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="visits-year" name="visitsPerYear" min="1" max="16" step="0.2">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="referral-rate">Приходят по рекомендациям, %</label>
+                <output for="referral-rate" id="referral-rate-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="referral-rate" name="referralRatePct" min="0" max="60" step="1">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="lead-loss">Теряется заявок до записи, %</label>
+                <output for="lead-loss" id="lead-loss-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="lead-loss" name="leadLossPct" min="0" max="60" step="1">
+            </div>
+          </fieldset>
+
+          <fieldset class="levers-fieldset">
+            <legend>Реалистичные сдвиги за 1–2 месяца</legend>
+
+            <div class="lever-control">
+              <div class="lever-top">
+                <input type="checkbox" id="en-repeat" name="enRepeat" checked>
+                <label for="en-repeat">Вернуть часть спящих клиентов</label>
+                <output for="lift-repeat" id="lift-repeat-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="lift-repeat" name="repeatLiftPct" min="0" max="35" step="1" aria-label="Прирост возвращаемости в процентных пунктах">
+            </div>
+
+            <div class="lever-control">
+              <div class="lever-top">
+                <input type="checkbox" id="en-check" name="enCheck" checked>
+                <label for="en-check">Увеличить средний чек</label>
+                <output for="lift-check" id="lift-check-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="lift-check" name="checkLiftPct" min="0" max="40" step="1" aria-label="Прирост среднего чека в процентах">
+            </div>
+
+            <div class="lever-control">
+              <div class="lever-top">
+                <input type="checkbox" id="en-referral" name="enReferral" checked>
+                <label for="en-referral">Запустить управляемый сарафан</label>
+                <output for="lift-referral" id="lift-referral-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="lift-referral" name="referralLiftPct" min="0" max="25" step="1" aria-label="Прирост доли рекомендаций в процентных пунктах">
+            </div>
+
+            <div class="lever-control">
+              <div class="lever-top">
+                <input type="checkbox" id="en-leads" name="enLeads" checked>
+                <label for="en-leads">Спасти часть потерянных заявок</label>
+                <output for="lift-leads" id="lift-leads-out" class="slider-value"></output>
+              </div>
+              <input type="range" id="lift-leads" name="leadRecoveryPct" min="0" max="80" step="5" aria-label="Доля возвращённых заявок в процентах">
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <button type="button" id="reset-btn" class="ghost-btn">Сбросить к стандарту ниши</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="results-heading">
+        <div class="summary-banner">
+          <div class="summary-main">
+            <h2 id="results-heading">Потенциал дополнительной прибыли</h2>
+            <p class="hero-figure" id="gain-monthly">+0 ₽</p>
+            <p class="summary-meta" id="summary-meta"></p>
+          </div>
+          <div class="summary-side">
+            <dl class="kpi-list">
+              <div>
+                <dt>Текущая прибыль в месяц</dt>
+                <dd id="current-profit">0 ₽</dd>
+              </div>
+              <div>
+                <dt>После внедрения</dt>
+                <dd id="projected-profit">0 ₽</dd>
+              </div>
+              <div>
+                <dt>Запас на 12 месяцев</dt>
+                <dd id="gain-annual">+0 ₽</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="priority-callout" id="priority-callout"></div>
+
+        <div class="tabs-shell">
+          <div class="tablist" role="tablist" aria-label="Разделы диагностики">
+            <button type="button" role="tab" id="tab-breakdown" aria-selected="true" tabindex="0">Разбор по рычагам</button>
+            <button type="button" role="tab" id="tab-scripts" aria-selected="false" tabindex="-1">Сообщения клиентам</button>
+            <button type="button" role="tab" id="tab-plan" aria-selected="false" tabindex="-1">План на 14 дней</button>
+          </div>
+
+          <div role="tabpanel" id="panel-breakdown" aria-labelledby="tab-breakdown">
+            <div class="panel-body">
+              <figure class="chart-figure">
+                <svg id="waterfall-svg" class="waterfall-svg" role="img" aria-label="Диаграмма вклада рычагов в ежемесячную прибыль" viewBox="0 0 640 248"></svg>
+                <figcaption id="chart-caption"></figcaption>
+              </figure>
+
+              <div class="table-wrap">
+                <table class="metrics-table">
+                  <caption>Детализация резерва прибыли по четырём рычагам</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Рычаг</th>
+                      <th scope="col">Эффект в месяц</th>
+                      <th scope="col">За 12 месяцев</th>
+                      <th scope="col">Цена +1%</th>
+                    </tr>
+                  </thead>
+                  <tbody id="levers-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="share-bar">
+                <span class="copy-wrap">
+                  <button
+                    type="button"
+                    class="primary-btn"
+                    id="copy-summary-btn"
+                    command="--copy"
+                    commandfor="partner-summary-buffer"
+                  >Скопировать сводку для партнёра</button>
+                  <span class="copy-status" role="status" aria-live="polite"></span>
+                </span>
+                <button type="button" id="print-btn" class="ghost-btn">Сохранить в PDF / Печать</button>
+                <pre id="partner-summary-buffer" class="visually-hidden"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-scripts" aria-labelledby="tab-scripts" hidden>
+            <div class="panel-body">
+              <p class="tab-lead">Тексты подстроены под выбранную нишу, ваш чек и название бизнеса. Можно поправить формулировку прямо в карточке и скопировать в WhatsApp или Telegram.</p>
+              <div class="scripts-list" id="scripts-list"></div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden>
+            <div class="panel-body">
+              <div class="plan-header">
+                <p class="tab-lead" id="plan-lead"></p>
+                <div class="plan-progress">
+                  <span id="plan-progress-label">0 из 4</span>
+                  <progress id="plan-progress-bar" max="4" value="0"></progress>
+                </div>
+              </div>
+              <ol class="plan-list" id="plan-list"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Расчёт выполняется локально в браузере, данные никуда не передаются. Ссылкой на заполненный расчёт можно поделиться с партнёром или командой.</p>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
